@@ -1,7 +1,7 @@
 # Sylantro — Implementation Plan
 
 **The build, in milestones, and where every feature document lands**
-Version 0.17 · 24 November 2026 · **Draft: the order is Claude's proposal for Pops, except 1.0's
+Version 0.18 · 26 December 2026 · **Draft: the order is Claude's proposal for Pops, except 1.0's
 contents (IP-7, ruled: everything designed so far, M1 to M8, except the PKU features: M5 and phenylalanine follow 1.0).** Otherwise only what a ledger row already rules is decided (SLT-021,
 SLT-090, SLT-093, SLT-100); every proposal is marked
 *(rec.)* and listed in §6. M0 done; M1 done (SLT-156; six spike runs scored); M2 done (SLT-160; every device check passed)
@@ -22,7 +22,7 @@ documents it names.
   Each milestone ends with something Pops can use on a device: his iPhone 18 Pro, never hers
   (SLT-017).
 - **This document is the plan; each milestone has its own documents** (IP-2) *(rec.; already the
-  practice)*. M0's tasks are in `00B` §7; from M1 each milestone's tasks are in a document named
+  practice)*. M0's tasks are in `17_MILESTONE_0_SETUP.md`; from M1 each milestone's tasks are in a document named
   `NN_MILESTONE_N_<TOPIC>.md` (`06_MILESTONE_1_DOMAIN.md`, `11_MILESTONE_1_SPIKE.md`), its tasks
   numbered `Mn-k`. Each is written when its milestone starts, against what was actually built, and
   checked by Pops on device.
@@ -39,7 +39,7 @@ documents it names.
   `02` and `05` at M2's start, `10` at M1's close, `04` at M6's, `03` at M4's, `08` at M7's, `09`
   at M8's. Until then each stays a draft and no task is written from it (`00B` §0).
 - **Sync from the first real model** (IP-6) *(rec.)*. The template store stays local (SLT-014,
-  `00B` Task A-1) until M2's first model task, which turns on the CloudKit private database, so
+  `17` Task A-1) until M2's first model task, which turns on the CloudKit private database, so
   every later milestone is built and tested on the real container, as Score It \* and SyJong did.
   Development may be reset freely until M9's Production deploy (SLT-015).
 
@@ -65,7 +65,7 @@ order (IP-3).
 
 | Order | M | Name | What Pops can do at the end | Documents | Needs |
 |---|---|---|---|---|---|
-| 1 | **0** | **Setup** *(done)* | Build and run the shell on the pinned SE at iOS 26.5, store local-only, Score It \*'s menu, Settings and About with the full-size icon | `00B` §7 (Tasks A-1 to A-4) | — |
+| 1 | **0** | **Setup** *(done)* | Build and run the shell on the pinned SE at iOS 26.5, store local-only, Score It \*'s menu, Settings and About with the full-size icon | `17` (Tasks A-1 to A-4 ✓) | — |
 | 2 | 1 | Spike and a tested Domain layer *(done, SLT-156)* | Run the 25 test pages through on-device reading and structuring on his iPhone 18 Pro and read the scores; in the suite, the recipe types, their JSON, the ingredient-line parser, and structuring in parts checked against the page (splitter, page rules, validator) | `06` (M1-1 ✓, M1-2 ✓), `11` (M1-3 ✓, run 1 scored; M1-4 next, then run 2), `10` (the test set; §7 the scores) | the test pages (done, SLT-092) |
 | 3 | 2 | Capture and storage *(done, SLT-160)* | Tap +, photograph a recipe's pages, Save, and see it in the library on iPhone, iPad and Mac, synced; the page question (SLT-046); Delete (all gone, SLT-157); the photos and a plain copy in Files; the recovery screen if the store won't open | `14` (M2-1 to M2-6, fixes M2-4a to M2-4g ✓), `14A` (SyLib ✓) | M1; `02` and `05` accepted; a Screens document for the library, camera and recipe (`02` §7); the iCloud Documents capability (Pops, before the mirror task, `00B` §7); NI-5 and P-1, P-2 settled (§4) |
 | 4 | 3 | Extraction and review | Scan twenty pages without waiting, then work through the review inbox: each recipe read and structured in the background, flagged fields, tap a line to see it on the photo, pick which recipes to keep from a page with several (SLT-047), reorder and remove a recipe's pages (`14` MT-29, MT-31) | `15` (M3-1 to M3-7, draft); review screens in `13` | M2; the spike's findings (§4); `10`'s TS-5, TS-10, TS-11, TS-15; the review inbox's screens |
@@ -81,7 +81,7 @@ order (IP-3).
 - **The nutrition spike** (`03` §12 step 1): Claude and Pops match the spike's ingredients by hand
   and by search. It can run as soon as M1's scores are in.
 - **The Apple News check** (`08` §7, NI-7): a checklist Pops runs on his phone, any time before M7.
-- **The photo sync check** (`05` §7): done in M2-6, passed (`14` §2).
+- **The photo sync check** (`05` §7): done in M2-6, passed (`14` M2-6).
 - **The icon on device** (`07`): the 29 px check on his Home Screen, any time.
 
 **Why this order** *(rec.)*: 1.0 holds M1 to M8 except the PKU features (IP-7), so Ship (M9) comes
@@ -116,8 +116,9 @@ row here in the same change (IP-4).
 | 12 | `12_IMPLEMENTATION_PLAN.md` | Plan | — | this document |
 | 13 | `13_SCREENS.md` | Design | M2 (library, camera, recipe, recovery); M3's review screens (v0.22, accepted) | M2's first screen task |
 | 14 | `14_MILESTONE_2_CAPTURE.md` | Tasks | M2 (M2-1 to M2-6) | closed, v1.0 (SLT-160) |
-| 15 | `15_MILESTONE_3_REVIEW.md` | Tasks | M3 (M3-1 to M3-7, plan ruled) | draft, v0.31; M3-1 (123 tests), M3-2 (142), M3-2a (149), M3-3 (163), M3-4 (172), M3-3a (181) and M3-3b (184) and M3-3c (187) and M3-3d (191) and M3-5s (197) complete; run 8 scored (the model's title list kept); M3-3e (199) and M3-3f (202) complete; M3-3h (ingredient groups), M3-3g (blank photos) and M3-3i (progress on a re-read) complete (209); device check passed; run 9 scored; M3-3j complete (steps by line numbers, 216), run 10 scored; M3-3k complete (step clean-up rules, 223), run 11 next; M3-3l complete (background spike test, 224); run 11 scored; M3-3m complete (232), run 12 next; M3-3n complete (background test crash fixed); M3-3o complete (background run waits out the rate limit, 234); M3-3p complete (background progress at each step, an expiry doesn't end the run, 236); run 12 scored (all 23 captures structured in the background); M3-3q complete (ingredient names from their own lines, 239), spike run 13 next; M3-3r complete (SyLib components, SLT-161); M3-3s complete (title rules, 243); run 14 scored; M3-3t complete (titles stop at the ingredients, 246), spike run 15 next; RV-40 ruled (her reading in the background, after the title rules); M3-5 written, on hold until single-recipe reading works better, waiting on `13`'s SC-22 and its wording |
+| 15 | `15_MILESTONE_3_REVIEW.md` | Tasks | M3 (M3-1 to M3-7, plan ruled) | draft, v0.31; M3-1 (123 tests), M3-2 (142), M3-2a (149), M3-3 (163), M3-4 (172), M3-3a (181) and M3-3b (184) and M3-3c (187) and M3-3d (191) and M3-5s (197) complete; run 8 scored (the model's title list kept); M3-3e (199) and M3-3f (202) complete; M3-3h (ingredient groups), M3-3g (blank photos) and M3-3i (progress on a re-read) complete (209); device check passed; run 9 scored; M3-3j complete (steps by line numbers, 216), run 10 scored; M3-3k complete (step clean-up rules, 223), run 11 next; M3-3l complete (background spike test, 224); run 11 scored; M3-3m complete (232), run 12 next; M3-3n complete (background test crash fixed); M3-3o complete (background run waits out the rate limit, 234); M3-3p complete (background progress at each step, an expiry doesn't end the run, 236); run 12 scored (all 23 captures structured in the background); M3-3q complete (ingredient names from their own lines, 239), spike run 13 next; M3-3r complete (SyLib components, SLT-161); M3-3s complete (title rules, 243); run 14 scored; M3-3t complete (titles stop at the ingredients, 246); run 15 scored; M3-3u written (her reading in the background, 248); RV-40 ruled (her reading in the background, after the title rules); M3-5 written, on hold until single-recipe reading works better, waiting on `13`'s SC-22 and its wording |
 | 16 | `16_FEATURE_IDEAS.md` | Ideas | not placed: cook mode and scaling are in 1.0 (SLT-170, SLT-171); FI-11 (marking a missed line) in M3 as M3-5a; the rest open (FI-1 to FI-10) | when Pops places each feature |
+| 17 | `17_MILESTONE_0_SETUP.md` | Tasks | M0 (A-1 to A-4) | done |
 
 **Ideas, not yet placed** (Pops decides where they go):
 
@@ -146,7 +147,7 @@ TS-11 and TS-15. **Still open from the old gate:** whether Vision's document rea
 (`11` §1) and the duplicate threshold (`01` §8). Task A-4's About screen was checked by Pops on device (M0 done).
 
 **M2 closed** (23 Nov 2026, SLT-160): capture, storage, sync and the Files copy are built and every
-device check passed (`14` §2). **Carried to M3:** reordering and removing a recipe's pages, with
+device check passed (`14` M2-6). **Carried to M3:** reordering and removing a recipe's pages, with
 the review screens (`14` MT-29, MT-31); the device-only store with `ExtractionQueue` (`14` MT-1).
 **Parked for later, no milestone yet:** a Settings switch for the Files photo copies (`05` P-8) and
 Hide or Archive a recipe (SLT-157).
@@ -183,7 +184,7 @@ nutrition spike's results.
 ### Milestone 0 · Setup
 
 **Done** (22 Nov 2026). Pops's steps 1 to 5 (`00B` §7) are done; Tasks A-1 (inside A-2), A-2
-(written in error and kept, SLT-003) and A-3 are complete. Task A-4's goal, About's full-size icon,
+(written in error and kept, SLT-003) and A-3 are complete. Task A-4's goal (`17`), About's full-size icon,
 was checked by Pops on his iPhone with the suite green (Pops, 22 Nov 2026: "about screen looks great -- all tests pass"). Its automated test
 (`Bundle.main.icon` at least 600 pixels) was not added; it can be any time, as a one-test task.
 
@@ -219,6 +220,7 @@ this document's close-out.
 
 | Version | Decision | Rationale |
 |---|---|---|
+| 0.18 | M0's tasks and results are in `17_MILESTONE_0_SETUP.md`, added to §3 | SLT-007 |
 | 0.17 | `16_FEATURE_IDEAS.md` added to §3 and its features to the ideas list; cook mode and scaling are in 1.0 (SLT-170, SLT-171) with their milestone open; import from other apps eventually (SLT-172) | Pops, 24 Nov 2026: "Note them all somewhere appropriate. Cook mode and scaling seems mvp, import least interesting to me but good to include eventually" |
 | 0.16 | IP-7 narrowed: phenylalanine and PKU tools (M5) are not in 1.0 and follow it; M5 moves after M9 in §2; M4 is general nutrition, with IP-10 (whether it is in 1.0) opened | Pops, 24 Nov 2026: "It’s just not gonna be part of mvp inital App Store release. I do wanna play around with it. Just build other stuff first." |
 | 0.15 | §3 row 15: M3-1, M3-2 and M3-2a complete | Pops, 24 Nov 2026: "M3-2 is complete" |

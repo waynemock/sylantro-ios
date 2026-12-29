@@ -2,7 +2,7 @@
 
 **Design document · the spike's 30 real binder pages: how they are scored, what makes them hard,
 and the design questions they raise**
-Version 0.35 · 25 November 2026 · **Draft, not accepted; TS-5, TS-10, TS-11 and TS-15 ruled in `15` RV-18 (filed at M3's close);
+Version 0.36 · 27 November 2026 · **Draft, not accepted; TS-5, TS-10, TS-11 and TS-15 ruled in `15` RV-18 (filed at M3's close);
 SP-21 in `15` M3-3s, SP-22 built in M3-3a; the rest are settled (SLT-045 to SLT-048, SLT-062 to SLT-065, SLT-070, SLT-071) and TS-12 is
 done.** Not for the agent until a task names it.
 
@@ -708,6 +708,17 @@ step to an overlapping line range from the model, and the activity sheet and the
 change with their labels; Part 3 removed the activity sheet's "Place It!" box from the steps, as
 the key wants. **Ingredients:** unchanged.
 
+### Run 15 · 27 November 2026 (Milestone 3, after M3-3t)
+
+On the build with M3-3t (titles stop at the ingredients), a plain Run All in front. Per-page notes
+outside git (`SPIKE_15_SCORING.md`). 23 captures.
+
+**Titles:** the four cards that took in ingredient lines in run 14 are back to their own line, and
+the three titles M3-3s fixed stay right. The slow-cooker page's false "may hold other recipes"
+warning (an ingredient line listed as a title) is gone too. The magazine salad still starts at its
+second line (the model's choice). **Steps and ingredients:** the same as run 14 on every capture,
+word for word; step counts match the key on 12 pages.
+
 ---
 
 
@@ -723,6 +734,7 @@ the key wants. **Ingredients:** unchanged.
 | 0.33 | §7: run 13 scored: every ingredient's name from its own line (0 off, 24 before); the five-page recipe's 21 put-back flags gone; the rest as run 12 | Pops, 25 Nov 2026: "spike run done" (run 13) |
 | 0.34 | SP-21 accepted with RV-39 and written into `15` M3-3s | RV-39 |
 | 0.35 | §7: run 14 scored: three titles fixed (granola, slow-cooker, hummus) and the hummus title out of its steps; four cards' titles now take in ingredient lines through SP-21's 5-line area; step counts match on 12 pages (13 before) | Pops, 25 Nov 2026: "spike 14 done" |
+| 0.36 | §7: run 15 scored: the four cards' titles back to their own line, M3-3s's three fixes kept, one false warning gone; steps and ingredients as run 14 | Pops, 27 Nov 2026: "spike 15 done" |
 | 0.27 | §7: run 8 scored (M3-5s's build): the model's title list finds the four-recipe page's titles with one false split, big type ten; titles 15 of 22 (one lost to a label line), step positions 64 of 74 | `15` M3-5s, RV-35; Pops, 24 Nov 2026: "ok run 8 done"; 25 Nov 2026 (decision card, "Model list, join adjacent lines") |
 | 0.26 | §7: run 7 scored (M3-1's build): titles 16 of 22, positions for 96% of ingredients and 85% of steps; SP-21 and SP-22 proposed | `15` M3-1; Pops, 24 Nov 2026: "ok run 7 done, check it out" |
 | 0.25 | §7: run 6's results and Milestone 1's verdict; SP-20 carried to Milestone 3 | SLT-156 (Pops, 22 Nov 2026: "close out milestone 1"; "ok we will finish the spike") |

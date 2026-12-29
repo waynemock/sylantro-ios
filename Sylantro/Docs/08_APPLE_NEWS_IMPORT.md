@@ -1,7 +1,7 @@
 # Sylantro — Apple News Recipe Import
 
 **Design document · bringing the recipes she and Pops saved in Apple News into Sylantro**
-Version 0.5 · 24 November 2026 · **Draft; one ruling in (SLT-120, the way in).** Everything else is
+Version 0.6 · 26 December 2026 · **Draft; one ruling in (SLT-120, the way in).** Everything else is
 an option for Pops, marked *(rec.)* where Claude recommends one. No task is written from an open
 option.
 
@@ -229,8 +229,8 @@ Most of §1's open points can be settled in half an hour on her phone and Pops's
    (option B; check whether News offers "Full Page").
 5. Count roughly how many recipes each of them has saved, and from which publishers.
 
-Claude can write this up as a checklist for Pops, or as a spike task with a results log in the
-`00A` form. No recipe content from the spike enters the repository (`00B` §2).
+Claude can write this up as a checklist for Pops, or as a spike task with its results under it
+(`00B` §8). No recipe content from the spike enters the repository (`00B` §2).
 
 ---
 
@@ -271,6 +271,7 @@ When Pops rules, the rulings are filed in the ledger as SLT-120 onward at this d
 
 | Version | Decision | Rationale |
 |---|---|---|
+| 0.6 | §7: a spike task's results go under the task | SLT-007 |
 | 0.5 | §2.4 added: a recipe from photos in Photos; NI-9 ruled, with web import after M3 | Pops, 24 Nov 2026: "What about adding a recipe from photos… Photos of a recipe" Then decision card, "With web import, after M3" |
 | 0.4 | §2.3 added: QR codes found in scans; NI-8 ruled, with web import after M3 | Pops, 24 Nov 2026: "We should decide qr codes found in the scans." Then decision card, "With web import, after M3" |
 | 0.3 | NI-5 ruled: a web original is a kind of `SourcePage`; the kind enters with M2's first model task | Pops, 22 Nov 2026 (decision card, "A kind of SourcePage") |

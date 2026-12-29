@@ -1,7 +1,7 @@
 # Sylantro — App Icon
 
 **A Syzygy Softwerks record · Delivered**
-Version 0.4 · 21 November 2026 · **Records the icon's concept, the palette it uses, and the prompt that will produce it — not for the agent.** Locked by Pops and filed as SLT-110 to SLT-115.
+Version 0.5 · 26 December 2026 · **Records the icon's concept, the palette it uses, and the prompt that will produce it — not for the agent.** Locked by Pops and filed as SLT-110 to SLT-115.
 
 Modeled on SyJong's `11_APP_ICON.md` (v1.11, Pops's best icon doc yet), which descends from SyDice's `03_APP_ICON.md`, Syzygies' `07_APP_ICON.md`, Score It \*'s `APP_ICON.md` and Syderal's `02_APP_ICON_PROMPT.md`. Its lighting follows SyFive's `APP_ICON_PROMPT.md`, Pops's favorite of the family, which ChatGPT generated.
 
@@ -9,7 +9,7 @@ Modeled on SyJong's `11_APP_ICON.md` (v1.11, Pops's best icon doc yet), which de
 
 ## Status
 
-**Delivered, 21 Nov 2026: locked by Pops and placed in `AppIcon.appiconset` by Claude** (decision card: "Lock; Claude places the PNGs"): `SylantroAppIcon.png` in the any and dark slots, `SylantroAppIconTinted.png` in the tinted slot, the Mac slots left empty. About's full-size copy is in `AppIconFull.imageset` (placed by Claude, SLT-115); its test is the Xcode agent's `00B` Task A-4. Open: the on-device check.
+**Delivered, 21 Nov 2026: locked by Pops and placed in `AppIcon.appiconset` by Claude** (decision card: "Lock; Claude places the PNGs"): `SylantroAppIcon.png` in the any and dark slots, `SylantroAppIconTinted.png` in the tinted slot, the Mac slots left empty. About's full-size copy is in `AppIconFull.imageset` (placed by Claude, SLT-115); its test is the Xcode agent's `17` Task A-4. Open: the on-device check.
 
 **Generated, 21 Nov 2026:** Pops's ChatGPT render of THE PROMPT, checked by Claude. Pops, on the render: "looks great".
 
@@ -54,7 +54,7 @@ Modeled on SyJong's `11_APP_ICON.md` (v1.11, Pops's best icon doc yet), which de
 - [x] Pops locks the icon and the remaining *(rec.)* rulings; Claude files them in the ledger as SLT-110 to SLT-115: 21 Nov 2026
 - [x] The files go in `AppIcon.appiconset`: Claude, at Pops's choice, 21 Nov 2026 (`Contents.json` names them in the three iOS slots)
 - [x] `AppIconFull` for About: placed by Claude at Pops's go-ahead, 21 Nov 2026 (SLT-115)
-- [ ] About's icon test: the Xcode agent, `00B` Task A-4
+- [ ] About's icon test: the Xcode agent, `17` Task A-4
 - [ ] On-device check at **29 × 29 px** and 60 × 60 px, in light, dark and tinted Home Screens, beside the family's icons
 - [x] Archive the untouched raw original as the master: `AppIcon/SylantroAppIcon_ChatGPTRaw.png`
 
@@ -371,7 +371,7 @@ AI-1, AI-3 and AI-6 ruled by Pops; the rest *(rec.)*. **Locked by Pops, 21 Nov 2
 | AI-4 | The geometry | **One sprig, upright and centered, about 85% of the canvas tall, lit from the top left, nothing outside the corner rounding** *(rec.)* | SLT-110 |
 | AI-5 | Appearances | **One PNG for the any and dark slots; a grayscale tinted variant made by Claude; Mac slots left empty; Icon Composer not used for now** *(rec.)* | SLT-113 |
 | AI-6 | The maker | **ChatGPT's image generation, with Claude's code-drawn draft attached; changes asked of ChatGPT, not made in code** — Pops, 21 Nov 2026: "we use chatgpt for it" | SLT-114 |
-| — | About's icon | **A second copy of the icon in `Assets.xcassets/AppIconFull.imageset`, so About draws it sharp, replaced with it whenever the icon changes;** added by the Xcode agent in `00B` Task A-4 (SLT-003), as JONG-281 | SLT-115 |
+| — | About's icon | **A second copy of the icon in `Assets.xcassets/AppIconFull.imageset`, so About draws it sharp, replaced with it whenever the icon changes;** added by the Xcode agent in `17` Task A-4 (SLT-003), as JONG-281 | SLT-115 |
 
 ---
 
@@ -379,6 +379,7 @@ AI-1, AI-3 and AI-6 ruled by Pops; the rest *(rec.)*. **Locked by Pops, 21 Nov 2
 
 | Version | Decision | Rationale |
 |---|---|---|
+| 0.5 | Task A-4 is now in `17` | SLT-007 |
 | 0.4 | Delivered: locked; SLT-110 to SLT-115 filed; the master and tinted variant placed in `AppIcon.appiconset` by Claude; `AppIconFull` written as `00B` Task A-4 for the Xcode agent | Pops, 21 Nov 2026 (decision card, "Lock; Claude places the PNGs") |
 | 0.3 | Generated: Pops's ChatGPT render chosen ("looks great"); the raw archived, scaled from 1254 to 1024 with sRGB embedded, the tinted variant made; checked in `Sylantro_AppIcon_checks.png` (field darker than asked, clear contrast, nothing outside the rounding, reads at 60 and 29 px); the rulings proposed as SLT-110 to SLT-115 | Pops, 21 Nov 2026: "looks great" |
 | 0.2 | The Sprig on dark Forest chosen (AI-1, AI-3), the field SyJong's delivered `#113724` / `#08291D`; THE PROMPT written from Concept 1's, asking for leaves brighter than the field; the draft named `SylantroIconDraft.png`; two follow-ups and the checks added | Pops, 21 Nov 2026: "the sprig on dark forest looks best to me. use a similar bg color as we did for syjong." |

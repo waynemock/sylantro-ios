@@ -1,7 +1,7 @@
 # Sylantro — SyLib Image Cache, Memory Only
 
 **A Syzygy Softwerks working contract**
-Version 0.3 · 22 November 2026 · **M2-4a complete** (1659 SyLib tests); Pops's diff check open. Companion to `14_MILESTONE_2_CAPTURE.md` (task M2-4) · Ships with `00A`, `00B` and `00_DECISION_LEDGER.md`
+Version 0.4 · 26 December 2026 · **M2-4a complete** (1659 SyLib tests); Pops's diff check open. Companion to `14_MILESTONE_2_CAPTURE.md` (task M2-4) · Ships with `00A`, `00B` and `00_DECISION_LEDGER.md`
 *One additive SyLibCache task (M2-4a): `ImageCache` can keep an image in memory without writing it to disk. The new argument defaults to today's behavior, so every existing caller is unchanged.*
 
 ---
@@ -82,7 +82,7 @@ Nothing else.
    reported before and after (before + the tests added).
 2. No file changes outside `LIB/Sources/SyLibCache/ImageCache.swift`,
    `LIB/Tests/SyLibTests/SyLibCache/ImageCacheTests.swift`, `LIB/Docs/CACHE.md`, and this
-   document's §3 row. Sylantro's own source is not touched; it adopts the argument in M2-4.
+   task's Results. Sylantro's own source is not touched; it adopts the argument in M2-4.
 3. No new warnings in the SyLib build.
 4. `git status` before and after, in `LIB/` and in Sylantro, and every git command run (`00A` §9).
 
@@ -90,6 +90,27 @@ Nothing else.
 or any other module; add a cost argument; delete any file in the cache.
 
 **Pops check M2-4a.** Read the diff and the doc section.
+
+### Results
+
+**22 Nov 2026 · complete, ready for Pops's check**
+
+- **Destination:** `platform=iOS Simulator,name=iPhone SE (3rd generation),OS=26.5`, from `LIB/`, `xcodebuild test -scheme SyLib-Package`.
+- **Suite total before:** "✔ Test run with 1656 tests in 214 suites passed after 4.338 seconds."
+- **After:** "✔ Test run with 1659 tests in 214 suites passed after 4.961 seconds."; `** TEST SUCCEEDED **` (1656 + 3).
+- **Clauses:**
+  - ✅ 1 the package tests pass, including the three new tests in `@Suite("ImageCache")`, each with its own `TempCache`: "Storing in memory only writes no file", "Storing in memory only keeps an existing file" and "Storing without toDisk still writes to disk". I added the third rather than naming an existing test: no single existing test checks both the disk size and the disk read-back after a purge. "currentDiskSize returns > 0 after storing an image" checks only the size, and "Stored image survives memory purge and is readable from disk" checks only the read.
+  - ✅ 2 the only files changed are `LIB/Sources/SyLibCache/ImageCache.swift`, `LIB/Tests/SyLibTests/SyLibCache/ImageCacheTests.swift`, `LIB/Docs/CACHE.md` and this row. Sylantro's source is untouched.
+  - ✅ 3 no new warnings. The after log's only `warning:` line is the build tool's own "appintentsmetadataprocessor: Metadata extraction skipped, no AppIntents.framework dependency found" for `SyLibTests`, which prints when the test bundle is relinked. The before run was already up to date and didn't reach that step, which is why its count was 0. There is no compiler warning in either log.
+  - ✅ 4 git status and commands are below.
+- **What changed:** `ImageCache.store(_ image: UIImage, for url: URL, toDisk: Bool = true)` puts the image in memory as before, then `guard toDisk else { return }`. With `false`, nothing is encoded or written and an existing file is left as it is. With `true` the body is byte-for-byte today's. It now has a doc comment on `toDisk`, and the type's example gains `await ImageCache.shared.store(image, for: url, toDisk: false) // memory only`. `diskImage`, `memoryImage`, the limits, the key, the JPEG quality and `CachedImage` are unchanged. `CACHE.md` § ImageCache gets the example line, the `store` row as written in 14A, "Every image written to disk is stored as JPEG", and the Sylantro adoption note, in italics after that line.
+- **Git status, SyLib, before** (branch `syjong-integration`, head `f4a1eda` as 14A expects): clean.
+- **After:** ` M Docs/CACHE.md`, ` M Sources/SyLibCache/ImageCache.swift`, ` M Tests/SyLibTests/SyLibCache/ImageCacheTests.swift`.
+- **Git status, Sylantro, before** (branch `milestone-2`): Pops's M2-1 files staged; unstaged ` M` on `Docs/02`, `05`, `12`, `13`, `README.md`, `SylantroApp.swift`, `Info.plist`, `Sylantro.entitlements`, ` D Item.swift`, `MM` on `Docs/14`; `??` for `Docs/14A_SYLIB_IMAGE_CACHE_MEMORY.md` and M2-2's and M2-3's new folders.
+- **After:** everything above is now staged (`A`, `M` and `D` in the index, nothing unstaged or untracked). Pops did that during the session; the agent ran no git write. This row adds an unstaged change to `14A`.
+- **Git (SyLib):** `git status --short` (×2), `git branch --list`, `git log --oneline -3`.
+- **Git (Sylantro):** `git status --short` (×4, the last confirming that this row is the only unstaged change: `AM` on `14A`), `git diff --stat -- Sylantro/Docs/00A_STUDIO_CONVENTIONS.md Sylantro/Docs/00B_SYLANTRO_GUARDRAILS.md Sylantro/Docs/00_DECISION_LEDGER.md` (empty: unchanged since the last read).
+- **Notes:** the branch `syjong-integration` was worked on as found (`00A` §9). M2-4 can now cache thumbnails with `ImageCache.shared.store(image, for: url, toDisk: false)`.
 
 ---
 
@@ -101,11 +122,10 @@ or any other module; add a cost argument; delete any file in the cache.
 
 ---
 
-## 3. Results log
+## 3. Where results are
 
-| Task | Date | Status | Summary |
-|---|---|---|---|
-| M2-4a | 22 Nov 2026 | **complete**, ready for Pops's check | **Destination:** `platform=iOS Simulator,name=iPhone SE (3rd generation),OS=26.5`, from `LIB/`, `xcodebuild test -scheme SyLib-Package`. **Suite total before:** "✔ Test run with 1656 tests in 214 suites passed after 4.338 seconds." **After:** "✔ Test run with 1659 tests in 214 suites passed after 4.961 seconds."; `** TEST SUCCEEDED **` (1656 + 3). **Clauses:** ✅ 1 the package tests pass, including the three new tests in `@Suite("ImageCache")`, each with its own `TempCache`: "Storing in memory only writes no file", "Storing in memory only keeps an existing file" and "Storing without toDisk still writes to disk". I added the third rather than naming an existing test: no single existing test checks both the disk size and the disk read-back after a purge. "currentDiskSize returns > 0 after storing an image" checks only the size, and "Stored image survives memory purge and is readable from disk" checks only the read. ✅ 2 the only files changed are `LIB/Sources/SyLibCache/ImageCache.swift`, `LIB/Tests/SyLibTests/SyLibCache/ImageCacheTests.swift`, `LIB/Docs/CACHE.md` and this row. Sylantro's source is untouched. ✅ 3 no new warnings. The after log's only `warning:` line is the build tool's own "appintentsmetadataprocessor: Metadata extraction skipped, no AppIntents.framework dependency found" for `SyLibTests`, which prints when the test bundle is relinked. The before run was already up to date and didn't reach that step, which is why its count was 0. There is no compiler warning in either log. ✅ 4 git status and commands are below. **What changed:** `ImageCache.store(_ image: UIImage, for url: URL, toDisk: Bool = true)` puts the image in memory as before, then `guard toDisk else { return }`. With `false`, nothing is encoded or written and an existing file is left as it is. With `true` the body is byte-for-byte today's. It now has a doc comment on `toDisk`, and the type's example gains `await ImageCache.shared.store(image, for: url, toDisk: false) // memory only`. `diskImage`, `memoryImage`, the limits, the key, the JPEG quality and `CachedImage` are unchanged. `CACHE.md` § ImageCache gets the example line, the `store` row as written in 14A, "Every image written to disk is stored as JPEG", and the Sylantro adoption note, in italics after that line. **Git status, SyLib, before** (branch `syjong-integration`, head `f4a1eda` as 14A expects): clean. **After:** ` M Docs/CACHE.md`, ` M Sources/SyLibCache/ImageCache.swift`, ` M Tests/SyLibTests/SyLibCache/ImageCacheTests.swift`. **Git status, Sylantro, before** (branch `milestone-2`): Pops's M2-1 files staged; unstaged ` M` on `Docs/02`, `05`, `12`, `13`, `README.md`, `SylantroApp.swift`, `Info.plist`, `Sylantro.entitlements`, ` D Item.swift`, `MM` on `Docs/14`; `??` for `Docs/14A_SYLIB_IMAGE_CACHE_MEMORY.md` and M2-2's and M2-3's new folders. **After:** everything above is now staged (`A`, `M` and `D` in the index, nothing unstaged or untracked). Pops did that during the session; the agent ran no git write. This row adds an unstaged change to `14A`. **Git (SyLib):** `git status --short` (×2), `git branch --list`, `git log --oneline -3`. **Git (Sylantro):** `git status --short` (×4, the last confirming that this row is the only unstaged change: `AM` on `14A`), `git diff --stat -- Sylantro/Docs/00A_STUDIO_CONVENTIONS.md Sylantro/Docs/00B_SYLANTRO_GUARDRAILS.md Sylantro/Docs/00_DECISION_LEDGER.md` (empty: unchanged since the last read). **Notes:** the branch `syjong-integration` was worked on as found (`00A` §9). M2-4 can now cache thumbnails with `ImageCache.shared.store(image, for: url, toDisk: false)`. |
+Each task's results are under that task, under its own **Results** heading, newest first (SLT-007).
+There is no log here. An older mention of a row in §3, or of the Results log, means that task's Results.
 
 ---
 
@@ -113,6 +133,7 @@ or any other module; add a cost argument; delete any file in the cache.
 
 | Version | Decision | Rationale |
 |---|---|---|
+| 0.4 | Each task's results moved under that task, word for word, as bullets instead of a table; the shared Results log is gone, and the tasks' reporting lines point at their own Results | SLT-007 (Pops, 26 Dec 2026: "no results logs should go into the 00 docs. they should be moved/added to the related milestone doc, and in the same section as the task.") |
 | 0.3 | M2-4a complete, checked by Claude against its Done-when (1656 + 3 = 1659 SyLib tests; the diff matches §1) | §3 row; Pops, 22 Nov 2026: "m2-4a done" |
 | 0.2 | SY-1 ruled (`toDisk:` argument); M2-4a ready | Pops, 22 Nov 2026 (decision card, "A toDisk: argument") |
 | 0.1 | First draft: task M2-4a, SY-1 open | M2-4 blocked (`14` §2): `ImageCache` has no memory-only store; Pops, 22 Nov 2026 (decision card, "Add memory-only to SyLib first") |
